@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Y3_L2_DT_EOS_V4 | Level 2 | Design Thinking</title>
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<div id="viewport"><main id="stage" data-screen="intro">
+ <header class="top">
+  <div class="course-title">Design Thinking <span>Level 2</span></div>
+  <div class="count" id="count"></div>
+  <button type="button" class="tool" id="helpBtn">Help</button>
+  <button type="button" class="tool" id="soundBtn">Sound: On</button>
+  <img class="logo" src="img/ulipsu-logo.png" alt="Ulipsu logo">
+ </header>
+ <section class="panel" id="panel" tabindex="-1"></section>
+ <footer class="footer">
+  <button type="button" class="textbtn" id="restartBtn" hidden>Start over</button>
+  <div id="nextHome"><button type="button" class="primary" id="nextBtn">Start</button></div>
+ </footer>
+</main></div>
+
+<dialog id="helpDialog" aria-labelledby="dialogTitle">
+ <h2 id="dialogTitle">How to answer</h2>
+ <div id="film" aria-hidden="true"></div>
+ <ol id="filmSteps"></ol>
+ <div class="help-foot"><p>You can change your answer until you lock it.</p><button type="button" class="primary" id="closeDialog">Got it</button></div>
+</dialog>
+
+<audio id="bgm" src="audio/bgm.wav" preload="auto" loop></audio>
+<script src="js/bank.js"></script><script src="js/game.js"></script><script src="js/app.js"></script>
+</body></html>

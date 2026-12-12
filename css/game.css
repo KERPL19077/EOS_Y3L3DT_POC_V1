@@ -1,0 +1,144 @@
+/* V2 The Idea Wall. Lavender = the studio, white = the whiteboard, cork = the notes and the answer board,
+   violet = the main button and the learner's choice. Sticky notes are yellow, pink and blue. */
+:root{--bg:#ece7fb;--bar:#34256e;--ink:#22194a;--fill:#6c4ce0;--soft:#efeafe;--coin:#ffd84d;--finger:#6c4ce0;--cork:#d6a46a}
+.tool{border:3px solid #fff;border-radius:999px;background:none;color:#fff}
+.tool:hover{background:#4a3a8c}
+/* Buttons look like a big push pin label */
+.primary{border:5px solid var(--ink);border-radius:16px;background:var(--fill);color:#fff;box-shadow:0 9px 0 var(--ink)}
+.primary:not(:disabled):hover{background:#7d60ee}
+.primary:not(:disabled):active,.locked .primary{transform:translateY(7px);box-shadow:0 2px 0 var(--ink)}
+.primary:disabled{background:#d8d2ec;color:#4d4572;border-color:#7a7299;box-shadow:0 9px 0 #7a7299}
+.lockslot .primary{font-size:46px}
+.tall .lockslot .primary{font-size:58px}
+dialog .primary{border-width:3px;box-shadow:0 4px 0 var(--ink);margin-bottom:4px}
+
+/* Whiteboard */
+.board{border:14px solid #b9bfd0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 3px #8e95a8,0 10px 0 rgba(34,25,74,.15)}
+.board::after{content:"";position:absolute;left:40px;right:40px;bottom:-14px;height:14px;background:#8e95a8;border-radius:0 0 6px 6px}
+.magnet{width:260px;height:46px;border-radius:999px;background:#ffd84d;border:4px solid var(--ink);text-align:center;font-weight:800;font-size:26px;line-height:38px;z-index:3}
+.tall .magnet{font-size:30px}
+.ilm{color:#6c4ce0}
+.how{color:var(--ink)}
+
+/* Cork strip with sticky notes */
+.cork{border:12px solid #9a6431;border-radius:12px;background:radial-gradient(circle at 30% 40%,#c08a50 2px,transparent 3px) 0 0/26px 22px,radial-gradient(circle at 70% 80%,#e4b884 2px,transparent 3px) 0 0/34px 30px,var(--cork)}
+.opt{color:var(--ink)}
+.opt:nth-of-type(1){rotate:-2deg}
+.opt:nth-of-type(2){rotate:1.5deg}
+.opt:nth-of-type(3){rotate:-1deg}
+.held,.flyer{rotate:0deg!important}
+.note{inset:0;background:#ffe36e;clip-path:polygon(0 0,100% 0,100% 86%,86% 100%,0 100%);box-shadow:inset 0 -30px 30px -30px rgba(0,0,0,.18)}
+.fold{right:0;bottom:0;width:14%;height:14%;background:linear-gradient(315deg,transparent 50%,rgba(34,25,74,.22) 50%)}
+.opt:nth-of-type(2) .note{background:#ffb3d1}
+.opt:nth-of-type(3) .note{background:#a9dcff}
+.tape{left:50%;top:-16px;width:120px;height:38px;margin-left:-60px;background:rgba(255,255,255,.7);border:2px solid rgba(34,25,74,.15);rotate:-3deg}
+.face{inset:34px 18px 34px}
+.opt:hover .note{filter:brightness(1.05)}
+.opt::after{content:"";position:absolute;inset:-12px;pointer-events:none;border-radius:10px;border:7px solid transparent}
+.opt.on::after{border-color:var(--fill)}
+.opt.on .note{filter:saturate(1.2)}
+.held .note{box-shadow:0 22px 30px rgba(34,25,74,.35)}
+
+/* The answer board: a small cork board with a pin */
+.frame{border:12px solid #9a6431;border-radius:12px;background:var(--cork)}
+.over .frame{border-color:var(--fill);background:#e9c08d}
+.pin{position:absolute;left:50%;top:28px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#e2457a;border:5px solid var(--ink);z-index:4;box-shadow:inset -6px -6px 0 rgba(0,0,0,.2)}
+.box{padding:24px 22px 18px;border-radius:4px;color:var(--ink);z-index:3}
+.box.empty{border:5px dashed #7a4a1c;background:rgba(255,255,255,.35);font-size:36px;color:#5a3512}
+.tall .box.empty{font-size:46px}
+.box.full{background:#ffe36e;box-shadow:0 8px 0 rgba(34,25,74,.18)}
+.box.late{animation:stick .3s .22s backwards}
+@keyframes stick{from{background:rgba(255,255,255,.35);color:transparent;transform:scale(1.08)}}
+.locked .pin{animation:press .5s}
+@keyframes press{40%{transform:translateY(10px) scale(.85)}}
+
+/* "Read the question first" is a paper note taped on the cork strip, inside its frame */
+.flat .gate{width:820px}
+.tall .gate{width:960px;flex-direction:row;text-align:left;font-size:38px;padding:28px 34px}
+.tall .gate p{min-width:0}
+.gate{border:5px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);box-shadow:0 10px 0 rgba(34,25,74,.25)}
+.gate::before{content:"";position:absolute;left:50%;top:-20px;width:150px;height:40px;margin-left:-75px;background:rgba(255,255,255,.75);border:2px solid rgba(34,25,74,.2);rotate:-2deg}
+.gate circle{stroke:#e5e0f5}
+.gate .fill{stroke:var(--fill)}
+.gate button{border-color:var(--ink);background:var(--fill);color:#fff}
+.gate button:disabled{background:#fff;border-color:#b8b0d6;color:#5d5683}
+
+/* The idea bulb */
+.progress{display:grid;place-items:center}
+.progress svg{height:100%;max-width:100%;display:block}
+svg text{font-size:30px;font-weight:800;fill:var(--ink)}
+.ray.new{animation:flash .9s}
+@keyframes flash{0%,35%{stroke:#fff;stroke-width:20px}}
+.steps .now svg{width:460px}
+.portrait .steps .now svg{width:560px}
+
+/* Intro walkthrough: a small whiteboard screen with a caption note and a player bar under it */
+.walk{display:flex;flex-direction:column;gap:16px}
+.walk-screen{position:relative;border:14px solid #b9bfd0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 3px #8e95a8,0 10px 0 rgba(34,25,74,.15)}
+.walk-tag{position:absolute;left:28px;top:-32px;z-index:3;padding:0 26px;height:46px;border-radius:999px;background:#ffd84d;border:4px solid var(--ink);font-weight:800;font-size:24px;line-height:38px;white-space:nowrap}
+.walk-view{position:relative;overflow:hidden;aspect-ratio:1440/1002;background:var(--bg);pointer-events:none}
+.walk-view>*{position:absolute;left:0;top:0;transform-origin:0 0}
+.walk-big{position:absolute;inset:0;z-index:2;border:0;padding:0;background:rgba(34,25,74,.38);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.walk-round{width:132px;height:132px;border-radius:50%;background:var(--fill);border:6px solid #fff;display:grid;place-items:center;box-shadow:0 8px 0 var(--ink);transition:transform .15s}
+.walk-big:hover .walk-round{transform:scale(1.06)}
+.walk-round svg{width:64px;height:64px;fill:#fff;margin-left:8px}
+.walk-big .i-pause{display:none}
+.walk-say{padding:8px 26px;border-radius:999px;background:#fff;border:4px solid var(--ink);color:var(--ink);font-weight:800;font-size:28px}
+.walk-cap{position:relative;min-height:calc(3 * 1.35em + 32px);padding:16px 24px 16px 30px;background:#ffe36e;border-radius:4px;box-shadow:0 8px 0 rgba(34,25,74,.18);font-size:26px;line-height:1.35;text-wrap:pretty}
+.walk-cap::before{content:"";position:absolute;left:50%;top:-14px;width:110px;height:30px;margin-left:-55px;background:rgba(255,255,255,.7);border:2px solid rgba(34,25,74,.15);rotate:-2deg}
+.walk-cap .now{border-radius:6px;background:#fff;box-shadow:0 0 0 4px #fff}
+.walk-bar{display:flex;align-items:center;gap:16px}
+.walk-btn{flex:none;width:68px;height:68px;padding:0;border-radius:50%;border:4px solid var(--ink);background:var(--fill);display:grid;place-items:center;box-shadow:0 5px 0 var(--ink)}
+.walk-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.walk-btn svg{width:32px;height:32px;fill:#fff}
+.walk.playing .walk-btn .i-play,.walk:not(.playing) .walk-btn .i-pause{display:none}
+.walk-btn .i-play{transform:translateX(2px)}
+.walk-voice{background:#fff}
+.walk-voice svg{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.walk-voice .spk{fill:var(--ink)}
+.walk-voice .mute,.walk-voice[aria-pressed=false] .wave{display:none}
+.walk-voice[aria-pressed=false] .mute{display:inline}
+.walk-parts{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;container-type:inline-size}
+.walk-parts button{width:100%;padding:4px 0;border:0;background:none;display:grid;gap:6px;font-weight:800;font-size:clamp(16px,4.1cqi,25px);line-height:1.1;color:#5d5683;white-space:nowrap}
+.walk-parts i{display:block;height:14px;border-radius:999px;background:#d8d2ec;overflow:hidden}
+.walk-parts b{display:block;height:100%;width:0;background:var(--fill)}
+.walk-parts .now span{color:var(--ink)}
+.walk-parts button:hover i{background:#c6bde6}
+.portrait .walk{gap:20px;margin:0 auto;max-width:100%}
+.portrait .walk-tag{font-size:30px;height:54px;line-height:46px;top:-36px}
+.portrait .walk-cap{font-size:32px}
+.portrait .walk-btn{width:84px;height:84px}
+.portrait .walk-btn svg{width:40px;height:40px}
+.portrait .walk-say{font-size:34px}
+
+/* Walkthrough pictures, drawn at 1440 x 1002 */
+.wcard{width:1440px;height:1002px;display:flex;align-items:center;justify-content:center;gap:70px;background:radial-gradient(circle,#ddd4fa 3px,transparent 4px) 0 0/48px 48px,var(--bg)}
+.wt-art svg{width:440px;display:block}
+.wt-kicker{font-weight:800;font-size:40px;color:var(--fill)}
+.wt-text h3{font-size:116px;line-height:1.05;margin:0 0 44px}
+.wt-notes{display:flex;gap:34px}
+.wt-notes li{width:230px;height:210px;display:grid;place-content:center;text-align:center;font-weight:800;font-size:32px;line-height:1.15;background:#ffe36e;box-shadow:0 10px 0 rgba(34,25,74,.18);rotate:-2deg;animation:pop .5s .3s backwards}
+.wt-notes li:nth-child(2){background:#ffb3d1;rotate:1.5deg;animation-delay:1s}
+.wt-notes li:nth-child(3){background:#a9dcff;rotate:-1deg;animation-delay:1.7s}
+.wt-notes b{display:block;font-size:96px;line-height:1}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.7)}}
+.wl{gap:110px}
+.wl-bulb svg{height:820px;display:block}
+.wl-stages{display:grid;gap:30px}
+.wl-stages li{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:24px;width:560px;padding:20px 28px;border-radius:18px;border:5px solid #b8b0d6;background:#fff;font-weight:800;font-size:46px;color:#7a7299;transition:all .3s}
+.wl-stages i{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:#e5e0f5}
+.wl-stages em{font-style:normal;font-size:30px;padding:6px 18px;border-radius:999px;background:#ffd84d;border:4px solid var(--ink);color:var(--ink);opacity:0;transform:scale(.6);transition:all .3s .2s}
+.wl-stages .on{border-color:var(--ink);color:var(--ink)}
+.wl-stages .on em{opacity:1;transform:none}
+.wl-stages .on:nth-child(1) i{background:#13a085;color:#fff}
+.wl-stages .on:nth-child(2) i{background:#ff8a3d;color:#fff}
+.wl-stages .on:nth-child(3) i{background:#e2457a;color:#fff}
+.wb{flex-direction:column;gap:50px}
+.wb-title{font-weight:800;font-size:72px}
+.wb-row{display:flex;gap:56px}
+.wb figure{display:grid;justify-items:center;gap:16px;text-align:center;animation:pop .5s backwards}
+.wb figure:nth-child(2){animation-delay:.5s}.wb figure:nth-child(3){animation-delay:1s}.wb figure:nth-child(4){animation-delay:1.5s}
+.wb img{width:250px;height:250px;object-fit:contain}
+.wb figcaption{font-weight:800;font-size:46px;line-height:1.1}
+.wb figcaption em{display:block;font-style:normal;font-weight:600;font-size:30px;color:#5d5683}
+.wb-go{padding:18px 40px;border-radius:18px;border:5px solid var(--ink);background:var(--fill);color:#fff;font-weight:800;font-size:44px;box-shadow:0 9px 0 var(--ink);animation:pop .5s 2.4s backwards}
